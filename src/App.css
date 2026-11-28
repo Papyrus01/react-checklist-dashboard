@@ -200,10 +200,13 @@ body.light .date-input { color-scheme: light; }
    5. СПИСОК ЗАДАЧ
    ========================================= */
 .task-list-container {
-  flex: 1;
-  overflow-y: auto;
-  padding-right: 10px;
+  flex: 1; 
+  min-height: 0;
+  overflow-y: auto; 
+  overflow-x: hidden;
+  padding-right: 10px; 
   margin-bottom: 16px;
+  position: relative;
 }
 
 /* Стилизация скроллбара */
@@ -231,6 +234,8 @@ body.light .date-input { color-scheme: light; }
   border: 1px solid var(--border-color);
   transition: all 0.2s;
   backdrop-filter: blur(4px);
+  position: relative;
+  z-index: 1;
 }
 .task-card:hover { border-color: var(--text-muted); }
 .task-card.completed { opacity: 0.6; }
@@ -239,6 +244,13 @@ body.light .date-input { color-scheme: light; }
   display: flex;
   align-items: center;
   gap: 12px;
+}
+
+.task-card.dragging {
+  opacity: 0.5;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+  cursor: grabbing;
+  z-index: 999;
 }
 
 .checkbox-container {
@@ -535,4 +547,108 @@ body.light .date-input { color-scheme: light; }
   color: var(--text-main);
   border-color: var(--accent);
   background: var(--input-bg);
+}
+
+/* =========================================
+   11. ПРОГРЕСС-БАР И ВИДЖЕТ ДЕДЛАЙНОВ
+   ========================================= */
+
+.progress-container {
+  width: 100%;
+  height: 8px;
+  background: var(--input-bg);
+  border-radius: 4px;
+  margin-top: 15px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 4px;
+  transition: width 0.4s ease-out;
+}
+
+.progress-text {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: right;
+  margin-top: 5px !important;
+  justify-content: flex-end !important;
+}
+
+/* Виджет ближайших дедлайнов */
+.deadline-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.upcoming-item {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-color);
+}
+.upcoming-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.upcoming-title {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.upcoming-date {
+  font-size: 12px;
+  color: var(--warning);
+}
+
+.sortable-item {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dragging-overlay {
+  width: 100%; 
+  max-width: 94%;
+  background: var(--card-bg);
+  opacity: 1 !important;
+  border: 1px solid var(--accent);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+  transform: scale(1.02) rotate(1deg);
+  cursor: grabbing;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  position: fixed !important;
+  pointer-events: none;
+  padding: 16px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dragging-overlay button,
+.dragging-overlay input {
+  pointer-events: none;
+}
+
+.sortable-item {
+  opacity: 0.4;
+}
+
+.dragging-overlay button {
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+.dragging-overlay .checkbox-container {
+  pointer-events: none;
 }
